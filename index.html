@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Poggo ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ffffff, #f3f3f3);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      max-width: 650px;
+      padding: 40px;
+      text-align: center;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    .glow {
+      color: #ff4d6d;
+      text-shadow: 0 0 8px #ff4d6d, 0 0 20px #ff4d6d;
+    }
+
+    #text {
+      color: #444;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      white-space: pre-line;
+      border-right: 2px solid #444;
+      display: inline-block;
+      padding-right: 5px;
+    }
+
+    .heart {
+      font-size: 2rem;
+      margin-top: 20px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+      font-size: 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e63956;
+    }
+
+    #response {
+      margin-top: 15px;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Falling hearts */
+    .falling-heart {
+      position: absolute;
+      top: -10px;
+      color: #ff4d6d;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>My dear <span class="glow">Poggo ❤️</span></h1>
+    <p id="text"></p>
+
+    <button onclick="forgive()">Forgive me? 🥺</button>
+    <div id="response"></div>
+
+    <div class="heart">❤️</div>
+  </div>
+
+  <!-- Music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const message = `I’m really sorry about the fight between us. I should have handled the situation better and kept things light, but instead I argued too—and I regret that.
+
+But you know how much I love you… or maybe you don’t fully realise it yet.
+
+I love you more than I can ever properly put into words.
+
+So please, let’s fix this and go back to how things were before. I miss us.
+
+I love you, baby.
+Yours,
+Guggu`;
+
+    let i = 0;
+    const speed = 35;
+    const textElement = document.getElementById("text");
+
+    function typeWriter() {
+      if (i < message.length) {
+        textElement.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        textElement.style.borderRight = "none";
+      }
+    }
+
+    function forgive() {
+      document.getElementById("response").innerText = "I’ll spend every day making it up to you ❤️";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("falling-heart");
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+    window.onload = typeWriter;
+  </script>
+
+</body>
+</html>
